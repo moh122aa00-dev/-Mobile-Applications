@@ -7,8 +7,11 @@ export function formatScore(score: number | null | undefined): string {
 
 export function formatCompactNumber(num: number | null | undefined): string {
   if (num == null || Number.isNaN(num)) return '—';
-  if (num >= 1_000_000) return `${(num / 1_000_000).toFixed(1)}M`;
-  if (num >= 1_000) return `${(num / 1_000).toFixed(num >= 10_000 ? 0 : 1)}K`;
+  if (num >= 1_000_000) return `${(Math.round(num / 100_000) / 10).toFixed(1)}M`;
+  if (num >= 1_000) {
+    if (num >= 10_000) return `${Math.round(num / 1_000)}K`;
+    return `${(Math.round(num / 100) / 10).toFixed(1)}K`;
+  }
   return String(num);
 }
 
@@ -35,11 +38,11 @@ export function capitalize(str: string | null | undefined): string {
 export function formatStatusLabel(raw: string | null | undefined): string {
   if (!raw) return 'Unknown';
   const normalized = raw.toUpperCase();
-  if (normalized === 'RELEASING' || normalized.includes('AIRING')) return 'Airing';
   if (normalized === 'FINISHED' || normalized.includes('FINISHED')) return 'Completed';
   if (normalized === 'NOT_YET_RELEASED' || normalized.includes('NOT YET')) return 'Upcoming';
   if (normalized === 'HIATUS' || normalized.includes('HIATUS')) return 'On Hiatus';
   if (normalized === 'CANCELLED' || normalized.includes('DISCONTINUED')) return 'Discontinued';
+  if (normalized === 'RELEASING' || normalized.includes('AIRING') || normalized.includes('PUBLISHING')) return 'Airing';
   return raw.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 }
 

@@ -393,7 +393,7 @@ export const BrowseScreen: React.FC<BrowseScreenProps> = ({ mediaType }) => {
               <View style={styles.footerLoader}>
                 <ActivityIndicator color={Colors.primaryBright} />
               </View>
-            ) : null
+            ) : undefined
           }
           renderItem={({ item }) => {
             const entry = getEntry(item.type, item.id);

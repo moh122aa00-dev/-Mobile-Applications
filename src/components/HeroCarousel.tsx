@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { ComponentRef, useEffect, useRef, useState } from 'react';
 import {
   Image,
   NativeScrollEvent,
@@ -33,7 +33,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
   const { width: windowWidth } = useWindowDimensions();
   const cardWidth = Math.min(windowWidth, 920);
   const heroHeight = Math.min(Math.max(Math.round(windowWidth * 0.92), 340), 420);
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
@@ -168,7 +168,11 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.surface,
   },
   image: {
-    ...StyleSheet.absoluteFillObject,
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
     width: '100%',
     height: '100%',
   },
