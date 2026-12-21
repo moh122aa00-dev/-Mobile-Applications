@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "outDir": ".test-dist",
+    "rootDir": "src",
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true
+  },
+  "include": [
+    "src/domain/models.ts",
+    "src/api/types.ts",
+    "src/utils/formatters.ts",
+    "src/utils/recommendations.ts",
+    "src/api/mappers.ts"
+  ]
+}
